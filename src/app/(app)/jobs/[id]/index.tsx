@@ -271,7 +271,7 @@ export default function JobScreen() {
       `Charge ${charge}?`,
       `This takes ${charge} from ${firstName}’s card and marks the job complete${
         booking.mileage != null ? ` at ${booking.mileage.toLocaleString('en-GB')} miles` : ''
-      }. You’re paid out 24 hours later.`,
+      }. It goes into your Stripe account.`,
       [
         { text: 'Not yet', style: 'cancel' },
         { text: `Confirm & charge ${charge}`, onPress: () => void run('complete', () => completeJob(id)) },
@@ -491,10 +491,29 @@ export default function JobScreen() {
           <IconTile icon={CircleCheck} tone="success" size="xl" />
           <Text variant="h2">Nicely done.</Text>
           <Text color="textSecondary" style={styles.centred}>
-            {`${firstName} has been charged ${charge}. Your ${payout} is paid out 24 hours after completion.`}
+            {`${firstName} has been charged ${charge}. Your ${payout} has gone into your Stripe account, and Stripe pays it to your bank.`}
           </Text>
         </Card>
       )}
+
+      {(job.paymentHoldStatus === 'needs_customer' || job.paymentHoldStatus === 'failed') &&
+        status !== 'completed' &&
+        status !== 'cancelled' && (
+          <Notice icon={TriangleAlert} tone="warn" title="Card not authorised yet">
+            <View style={styles.actions}>
+              <Text variant="caption" color="warningText">
+                {`${job.paymentHoldStatus === 'failed' ? `${firstName}’s card was declined.` : `${firstName}’s bank wants them to approve the payment.`} We’ve asked them to sort it out. Until they do, the job can’t be charged when you complete it. It’s your call whether to go ahead.`}
+              </Text>
+              <Button
+                variant="secondary"
+                iconLeft={MessageCircle}
+                onPress={() => router.push({ pathname: '/jobs/[id]/messages', params: { id } })}
+              >
+                Message the customer
+              </Button>
+            </View>
+          </Notice>
+        )}
 
       {status === 'cancelled' && !!booking.cancellation_reason && (
         <Notice icon={TriangleAlert} tone="danger" title="This job was cancelled">

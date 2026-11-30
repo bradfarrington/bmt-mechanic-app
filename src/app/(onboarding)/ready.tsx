@@ -65,7 +65,7 @@ export default function ReadyScreen() {
           {canWork
             ? 'Go online with the button at the bottom of the screen when you’re ready. ' +
               'When a job matches you’ll get an offer — first to accept wins.'
-            : 'One thing left: connect your bank so we can pay you. Until then the ' +
+            : 'One thing left: set up your Stripe account so customers can pay you. Until then the ' +
               'status button stays locked — tap it to finish.'}
         </Text>
       </View>

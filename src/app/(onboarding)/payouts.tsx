@@ -130,7 +130,7 @@ export default function PayoutsScreen() {
         <Text color="textSecondary">
           {connected
             ? 'Stripe has everything it needs. You can go online and take jobs.'
-            : 'One-off setup with Stripe so we can pay you for each job. Takes about 5 minutes.'}
+            : 'One-off setup with Stripe so customers can pay you for each job, straight into your own account. Takes about 5 minutes.'}
         </Text>
       </View>
 

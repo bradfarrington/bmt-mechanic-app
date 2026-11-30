@@ -91,6 +91,12 @@ export interface JobRecord {
   faults: JobFault[];
   /** The dispute on this job, if one has ever been opened — a booking can only have one. */
   disputeId: string | null;
+  /**
+   * CRM Task 88: the customer's card hold, placed in this mechanic's name when
+   * they accepted. `needs_customer` / `failed` → show the warning; the job is
+   * still theirs, and it can't be charged until the customer approves.
+   */
+  paymentHoldStatus: 'held' | 'needs_customer' | 'failed' | null;
 }
 
 /** The photos bucket is public; its keys are unguessable booking UUIDs. */
@@ -99,7 +105,7 @@ const MEDIA_BUCKET = 'job-media';
 export async function loadJob(
   bookingId: string,
 ): Promise<{ ok: true; job: JobRecord } | { ok: false; error: string; missing?: boolean }> {
-  const [booking, media, parts, quotes, faults, dispute] = await Promise.all([
+  const [booking, media, parts, quotes, faults, dispute, hold] = await Promise.all([
     supabase
       .from('bookings')
       .select(BOOKING_COLUMNS)
@@ -127,6 +133,8 @@ export async function loadJob(
       .eq('booking_id', bookingId)
       .order('created_at', { ascending: true }),
     supabase.from('disputes').select('id').eq('booking_id', bookingId).maybeSingle(),
+    // Its own read, so a database without CRM migration 0094 yet just reads null.
+    supabase.from('bookings').select('payment_hold_status').eq('id', bookingId).maybeSingle(),
   ]);
 
   if (booking.error) {
@@ -141,6 +149,7 @@ export async function loadJob(
     ok: true,
     job: {
       booking: booking.data,
+      paymentHoldStatus: (hold.error ? null : (hold.data?.payment_hold_status ?? null)) as JobRecord['paymentHoldStatus'],
       photos: (media.data ?? []).map((row) => ({
         id: row.id,
         url: supabase.storage.from(MEDIA_BUCKET).getPublicUrl(row.storage_path).data.publicUrl,

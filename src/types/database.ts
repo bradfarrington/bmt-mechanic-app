@@ -622,6 +622,9 @@ export type Database = {
           mileage: number | null
           parking_type: string | null
           parts_price_pence: number
+          payment_hold_error: string | null
+          payment_hold_status: string | null
+          payment_hold_updated_at: string | null
           payment_mode: string
           platform_fee_pence: number | null
           postcode: string
@@ -642,6 +645,7 @@ export type Database = {
           special_instructions: string | null
           started_at: string | null
           status: string
+          stripe_account_id: string | null
           stripe_customer_id: string | null
           stripe_payment_intent_id: string | null
           stripe_payment_method_id: string | null
@@ -688,6 +692,9 @@ export type Database = {
           mileage?: number | null
           parking_type?: string | null
           parts_price_pence?: number
+          payment_hold_error?: string | null
+          payment_hold_status?: string | null
+          payment_hold_updated_at?: string | null
           payment_mode?: string
           platform_fee_pence?: number | null
           postcode: string
@@ -708,6 +715,7 @@ export type Database = {
           special_instructions?: string | null
           started_at?: string | null
           status?: string
+          stripe_account_id?: string | null
           stripe_customer_id?: string | null
           stripe_payment_intent_id?: string | null
           stripe_payment_method_id?: string | null
@@ -754,6 +762,9 @@ export type Database = {
           mileage?: number | null
           parking_type?: string | null
           parts_price_pence?: number
+          payment_hold_error?: string | null
+          payment_hold_status?: string | null
+          payment_hold_updated_at?: string | null
           payment_mode?: string
           platform_fee_pence?: number | null
           postcode?: string
@@ -774,6 +785,7 @@ export type Database = {
           special_instructions?: string | null
           started_at?: string | null
           status?: string
+          stripe_account_id?: string | null
           stripe_customer_id?: string | null
           stripe_payment_intent_id?: string | null
           stripe_payment_method_id?: string | null
@@ -1863,6 +1875,7 @@ export type Database = {
           responded_at: string | null
           sent_at: string | null
           status: string
+          stripe_account_id: string | null
           stripe_charge_id: string | null
           stripe_payment_intent_id: string | null
           title: string | null
@@ -1888,6 +1901,7 @@ export type Database = {
           responded_at?: string | null
           sent_at?: string | null
           status?: string
+          stripe_account_id?: string | null
           stripe_charge_id?: string | null
           stripe_payment_intent_id?: string | null
           title?: string | null
@@ -1913,6 +1927,7 @@ export type Database = {
           responded_at?: string | null
           sent_at?: string | null
           status?: string
+          stripe_account_id?: string | null
           stripe_charge_id?: string | null
           stripe_payment_intent_id?: string | null
           title?: string | null

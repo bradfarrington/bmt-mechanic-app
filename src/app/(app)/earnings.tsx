@@ -240,8 +240,8 @@ export default function EarningsScreen() {
               Payouts aren&rsquo;t set up yet
             </Text>
             <Text variant="caption" color="warningText">
-              Connect a bank account with Stripe to start taking jobs. Each job is paid the moment
-              it&rsquo;s completed.
+              Set up your Stripe account to start taking jobs. Customers pay you directly into it
+              when you complete each job.
             </Text>
             <Button size="sm" iconLeft={Landmark} onPress={() => router.push('/payouts')}>
               Set up payouts

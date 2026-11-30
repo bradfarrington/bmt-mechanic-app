@@ -51,11 +51,12 @@ const ARTICLES: readonly Article[] = [
     title: 'When am I paid?',
     summary: 'Per job, on completion, via Stripe',
     body:
-      'You are paid for each job the moment you complete it and the customer is charged: your ' +
-      'share goes straight to the bank account on your Stripe Express account. There is no ' +
-      'weekly run to wait for. Earnings shows every transfer, and your Stripe dashboard ' +
-      'itemises them. If a refund is later agreed on a job, Book My Tech fronts it and recovers ' +
-      'it from your next payouts — Earnings shows that as a balance being recovered.',
+      'The customer pays you directly: their payment is taken on your own Stripe account, in ' +
+      'your business name, when you complete the job. Book My Tech’s platform fee (and any ' +
+      'parts we supplied) comes off automatically, and Stripe’s card fee is charged to your ' +
+      'account. Stripe then pays your balance into your bank on its usual schedule. If a refund ' +
+      'is agreed on a job, the customer is refunded from your Stripe balance; if that goes below ' +
+      'zero, it’s recovered from your next jobs.',
   },
   {
     id: 'disputes',
