@@ -7,6 +7,12 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — build 13 (iOS · Android)
+
+Store text:
+
+> Customers now pay you directly into your own Stripe account when you complete a job. Book My Tech's fee comes off automatically. If a customer's card hasn't been authorised yet, the job shows a warning with a button to message them. You'll need to set up Stripe again from Payouts before you can take jobs.
+
 ## 1.0.0 — 30 Nov 2026 (iOS build 12 · Android build 12)
 
 Store text:
