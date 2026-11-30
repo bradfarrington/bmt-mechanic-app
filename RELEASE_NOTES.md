@@ -7,6 +7,12 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — 30 Nov 2026 (iOS build 12 · Android build 12)
+
+Store text:
+
+> No changes from build 11. This build keeps the mechanic and customer apps on the same build number.
+
 ## 1.0.0 — 27 Nov 2026 (iOS build 11 · Android build 11)
 
 Store text:
