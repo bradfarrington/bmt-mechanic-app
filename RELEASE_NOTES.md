@@ -7,7 +7,7 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
-## 1.0.0 — build 15 (iOS · Android)
+## 1.0.0 — 2 Dec 2026 (iOS build 15 · Android build 15)
 
 Store text:
 
