@@ -230,7 +230,7 @@ export default function EarningsScreen() {
 
         {remote && remote.payouts.length === 0 && (
           <Text variant="bodySm" color="textMuted">
-            No payouts yet. Each completed job pays out the same day.
+            No payouts yet. Stripe pays each job into your bank, usually 7 days after it’s done.
           </Text>
         )}
 

@@ -24,6 +24,7 @@ export type JobBooking = Pick<
   | 'candidate_days'
   | 'total_pence'
   | 'mechanic_payout_pence'
+  | 'mechanic_take_home_pence'
   | 'vehicle_reg'
   | 'vehicle_make'
   | 'vehicle_model'
@@ -50,7 +51,7 @@ export type JobBooking = Pick<
 
 const BOOKING_COLUMNS =
   'id, job_number, status, mechanic_id, scheduled_at, slot_window, candidate_days, total_pence, ' +
-  'mechanic_payout_pence, vehicle_reg, vehicle_make, vehicle_model, postcode, area, ' +
+  'mechanic_payout_pence, mechanic_take_home_pence, vehicle_reg, vehicle_make, vehicle_model, postcode, area, ' +
   'address_line_1, address_line_2, customer_name, customer_phone, special_instructions, ' +
   'cancellation_reason, reschedule_status, reschedule_proposed_by, reschedule_proposed_at, ' +
   'reschedule_proposed_window, reschedule_note, repair_description, service_duration_hours, ' +
@@ -209,6 +210,16 @@ export interface JobExtras {
     bmtPartsPence: number;
     platformFeePence: number;
     commissionRate: number;
+    /** The full price before discount and credit (CRM 2026-12-02; absent on an older CRM). */
+    totalPence?: number;
+    discountPence?: number;
+    creditPence?: number;
+    /** Their share before Stripe's card fee. */
+    sharePence?: number;
+    /** Stripe's card fee, which comes off their side: the real one once charged, an estimate before. */
+    cardFeePence?: number;
+    cardFeeEstimated?: boolean;
+    /** What reaches their bank: after the platform fee, BMT-sourced parts and Stripe's card fee. */
     payoutPence: number;
   };
   checklists: Checklist[];

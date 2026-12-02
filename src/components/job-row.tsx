@@ -7,6 +7,7 @@ import {
   customerShortName,
   isOpen,
   jobDistrict,
+  jobPayPence,
   jobDuration,
   jobStartTime,
   jobStatusMeta,
@@ -48,7 +49,7 @@ export function JobRow({
   const faint = onDark ? OnDark.cardText : 'textMuted';
   const duration = jobDuration(job);
   const status = jobStatusMeta(job.status);
-  const pay = formatPence(job.mechanic_payout_pence);
+  const pay = formatPence(jobPayPence(job));
   // The job under way is the one the schedule picks out.
   const live = schedule && (job.status === 'en_route' || job.status === 'in_progress');
 

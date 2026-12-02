@@ -44,7 +44,7 @@ import {
 import { useOfferActions } from '@/hooks/use-offer-actions';
 import { useOffers } from '@/hooks/use-offers';
 import { useAuth } from '@/lib/auth';
-import { isOpen, loadToday, type TodaySummary } from '@/lib/jobs';
+import { isOpen, jobPayPence, loadToday, type TodaySummary } from '@/lib/jobs';
 import { formatLondon, londonDayKey, londonParts } from '@/lib/london-time';
 import { formatPence } from '@/lib/offers';
 import { useStatus } from '@/lib/status';
@@ -125,7 +125,7 @@ export default function TodayScreen() {
     extras?.totals.earnedPence ??
     (summary?.jobs ?? [])
       .filter((job) => job.status === 'completed')
-      .reduce((total, job) => total + (job.mechanic_payout_pence ?? 0), 0);
+      .reduce((total, job) => total + (jobPayPence(job) ?? 0), 0);
   const booked = summary?.bookedPence ?? 0;
 
   const goalHeadline = !goal

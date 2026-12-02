@@ -163,10 +163,10 @@ export default function PayoutsScreen() {
         <View style={styles.heroCopy}>
           <Overline color={OnDark.cardText}>You&rsquo;ll be paid</Overline>
           <Text variant="h3" color="textInverse">
-            24 hours after each job
+            About 7 days after each job
           </Text>
           <Text variant="caption" color={OnDark.link}>
-            Straight to the account you connect. No invoices, no chasing.
+            Stripe pays straight into the account you connect. No invoices, no chasing.
           </Text>
         </View>
       </LinearGradient>

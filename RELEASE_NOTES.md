@@ -7,6 +7,12 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — build 15 (iOS · Android)
+
+Store text:
+
+> Your pay now shows what actually reaches your bank. Each job's earnings take off Stripe's card fee: an estimate until the customer's card is charged, then the exact fee. Discounts the customer used are shown too. Payout timing now says when Stripe really pays: usually 7 days after the job.
+
 ## 1.0.0 — 1 Dec 2026 (iOS build 14 · Android build 14)
 
 Store text:

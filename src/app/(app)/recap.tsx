@@ -18,7 +18,7 @@ import {
   Spacing,
 } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
-import { loadDay, tomorrowKey, type Job } from '@/lib/jobs';
+import { jobPayPence, loadDay, tomorrowKey, type Job } from '@/lib/jobs';
 import { dayInstant, formatDay, londonDayKey } from '@/lib/london-time';
 import { formatPence } from '@/lib/offers';
 import { useStatus } from '@/lib/status';
@@ -73,7 +73,7 @@ export default function RecapScreen() {
   const goal = mechanic?.daily_goal_pence ?? null;
   const hitGoal = !!goal && !!totals && totals.earnedPence >= goal;
   const tomorrowPence = (tomorrow ?? []).reduce(
-    (sum, job) => sum + (job.mechanic_payout_pence ?? 0),
+    (sum, job) => sum + (jobPayPence(job) ?? 0),
     0,
   );
   const at = dayInstant(day);

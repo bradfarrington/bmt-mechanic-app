@@ -10,7 +10,7 @@ import { supabase } from '@/lib/supabase';
  */
 const JOB_COLUMNS =
   'id, job_number, status, scheduled_at, slot_window, candidate_days, repair_description, ' +
-  'vehicle_make, vehicle_model, vehicle_reg, postcode, area, mechanic_payout_pence, ' +
+  'vehicle_make, vehicle_model, vehicle_reg, postcode, area, mechanic_payout_pence, mechanic_take_home_pence, ' +
   'service_duration_hours, completed_at, customer_name';
 
 export interface Job {
@@ -27,10 +27,21 @@ export interface Job {
   postcode: string;
   area: string | null;
   mechanic_payout_pence: number | null;
+  /** What reaches their bank: the share less Stripe's card fee (CRM migration 0095). */
+  mechanic_take_home_pence: number | null;
   service_duration_hours: number | null;
   completed_at: string | null;
   /** Theirs to see once the job is assigned to them. */
   customer_name: string | null;
+}
+
+/**
+ * What a job pays the mechanic: what reaches their bank, after Stripe's card
+ * fee (the real fee once charged, the CRM's estimate before). Falls back to
+ * the share before the fee for a CRM without migration 0095.
+ */
+export function jobPayPence(job: { mechanic_take_home_pence?: number | null; mechanic_payout_pence?: number | null }) {
+  return job.mechanic_take_home_pence ?? job.mechanic_payout_pence ?? null;
 }
 
 /** Work still to do, or under way. */
@@ -80,7 +91,7 @@ export async function loadToday(
       .returns<Job[]>(),
     supabase
       .from('bookings')
-      .select('mechanic_payout_pence')
+      .select('mechanic_payout_pence, mechanic_take_home_pence')
       .eq('mechanic_id', mechanicId)
       .eq('status', 'completed')
       .gte('completed_at', londonWeek(now).start.toISOString()),
@@ -90,8 +101,8 @@ export async function loadToday(
     return { ok: false, error: "Couldn't load your day. Pull down to try again." };
   }
 
-  const sum = (rows: { mechanic_payout_pence: number | null }[]) =>
-    rows.reduce((total, row) => total + (row.mechanic_payout_pence ?? 0), 0);
+  const sum = (rows: { mechanic_payout_pence: number | null; mechanic_take_home_pence: number | null }[]) =>
+    rows.reduce((total, row) => total + (jobPayPence(row) ?? 0), 0);
 
   return {
     ok: true,

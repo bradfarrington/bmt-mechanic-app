@@ -33,7 +33,7 @@ export async function fetchCompletedJobs(now = new Date()): Promise<CompletedJob
   const since = new Date(now.getTime() - 366 * 86_400_000).toISOString();
   const { data, error } = await supabase
     .from('bookings')
-    .select('id, total_pence, commission_rate, mechanic_payout_pence, completed_at')
+    .select('id, total_pence, commission_rate, mechanic_payout_pence, mechanic_take_home_pence, completed_at')
     .eq('status', 'completed')
     .gte('completed_at', since)
     .order('completed_at', { ascending: true });
@@ -45,7 +45,11 @@ export async function fetchCompletedJobs(now = new Date()): Promise<CompletedJob
       id: row.id,
       completedAt: row.completed_at,
       totalPence: row.total_pence,
-      payoutPence: row.mechanic_payout_pence ?? mechanicSharePence(row.total_pence, row.commission_rate ?? 0.15),
+      // What reached their bank, after Stripe's card fee (CRM 0095).
+      payoutPence:
+        row.mechanic_take_home_pence ??
+        row.mechanic_payout_pence ??
+        mechanicSharePence(row.total_pence, row.commission_rate ?? 0.15),
     }));
 }
 

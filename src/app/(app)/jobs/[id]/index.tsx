@@ -193,7 +193,7 @@ export default function JobScreen() {
 
   const { booking, photos, parts, quotes, faults, disputeId } = job;
   const money = extras?.money;
-  const payout = formatPence(money?.payoutPence ?? booking.mechanic_payout_pence);
+  const payout = formatPence(money?.payoutPence ?? booking.mechanic_take_home_pence ?? booking.mechanic_payout_pence);
   const charge = formatPence(money?.chargePence ?? booking.total_pence);
   const customer = booking.customer_name?.trim() || 'Customer';
   const firstName = customer.split(/\s+/)[0];
@@ -424,6 +424,14 @@ export default function JobScreen() {
     </Card>
   );
 
+  const discountNote = money
+    ? [
+        money.discountPence ? `${formatPence(money.discountPence)} discount` : null,
+        money.creditPence ? `${formatPence(money.creditPence)} credit` : null,
+      ]
+        .filter(Boolean)
+        .join(' and ')
+    : '';
   const moneyCard = money && (
     <View style={styles.dark}>
       <Overline color={OnDark.cardText}>
@@ -431,12 +439,21 @@ export default function JobScreen() {
       </Overline>
       {(
         [
-          ['Customer pays', formatPence(money.customerPaysPence)],
+          [
+            discountNote ? `Customer pays (after ${discountNote})` : 'Customer pays',
+            formatPence(money.customerPaysPence),
+          ],
           money.bmtPartsPence > 0 ? ['Minus parts (BMT-sourced)', `−${formatPence(money.bmtPartsPence)}`] : null,
           [
             `Minus ${Math.round(money.commissionRate * 100)}% platform fee`,
             `−${formatPence(money.platformFeePence)}`,
           ],
+          money.cardFeePence
+            ? [
+                money.cardFeeEstimated ? 'Minus Stripe card fee (estimate)' : 'Minus Stripe card fee',
+                `−${formatPence(money.cardFeePence)}`,
+              ]
+            : null,
         ] as ([string, string] | null)[]
       )
         .filter((row): row is [string, string] => row !== null)
@@ -460,7 +477,10 @@ export default function JobScreen() {
         </Text>
       </View>
       <Text variant="caption" color={OnDark.cardText}>
-        Paid 24 hours after the job is completed.
+        {money.cardFeePence && money.cardFeeEstimated
+          ? 'The exact card fee shows once the customer’s card is charged. '
+          : ''}
+        Stripe pays it into your bank, usually 7 days after the job.
       </Text>
     </View>
   );

@@ -239,7 +239,7 @@ export default function OfferScreen() {
             {payout}
           </Text>
           <Text variant="bodyLg" color={OnDark.textStrong}>
-            Paid 24 hours after you complete the job.
+            After fees, including an estimated card fee. Stripe pays it into your bank, usually 7 days after the job.
           </Text>
         </View>
 

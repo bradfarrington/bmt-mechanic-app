@@ -18,7 +18,7 @@ import {
   Spacing,
 } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
-import { loadDay, tomorrowKey, type Job } from '@/lib/jobs';
+import { jobPayPence, loadDay, tomorrowKey, type Job } from '@/lib/jobs';
 import { dayInstant, formatDay, formatLondon } from '@/lib/london-time';
 import { formatPence } from '@/lib/offers';
 import { distanceFor, fetchSummary, type DaySummary } from '@/lib/summary';
@@ -57,7 +57,7 @@ export default function TomorrowScreen() {
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/today'));
 
-  const total = (jobs ?? []).reduce((sum, job) => sum + (job.mechanic_payout_pence ?? 0), 0);
+  const total = (jobs ?? []).reduce((sum, job) => sum + (jobPayPence(job) ?? 0), 0);
   const leaveBy = extras?.leaveBy
     ? `leave by ${formatLondon(new Date(extras.leaveBy.iso), { hour: '2-digit', minute: '2-digit' })}` +
       (extras.leaveBy.area ? ` for ${extras.leaveBy.area}` : '')

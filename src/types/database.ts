@@ -619,6 +619,8 @@ export type Database = {
           labour_multiplier: number | null
           mechanic_id: string | null
           mechanic_payout_pence: number | null
+          mechanic_take_home_pence: number | null
+          stripe_fee_pence: number | null
           mileage: number | null
           parking_type: string | null
           parts_price_pence: number
@@ -689,6 +691,8 @@ export type Database = {
           labour_multiplier?: number | null
           mechanic_id?: string | null
           mechanic_payout_pence?: number | null
+          mechanic_take_home_pence?: never
+          stripe_fee_pence?: number | null
           mileage?: number | null
           parking_type?: string | null
           parts_price_pence?: number
@@ -759,6 +763,8 @@ export type Database = {
           labour_multiplier?: number | null
           mechanic_id?: string | null
           mechanic_payout_pence?: number | null
+          mechanic_take_home_pence?: never
+          stripe_fee_pence?: number | null
           mileage?: number | null
           parking_type?: string | null
           parts_price_pence?: number
