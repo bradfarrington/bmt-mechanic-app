@@ -17,7 +17,8 @@ Store text:
 
 **Ready to build.** The code is on `main`. CRM migrations 0097 (warranty claims) and 0098 (offer to a previous mechanic) were applied on 2026-12-08, and `src/types/database.ts` already matches the live schema (checked with `supabase gen types` that day), so `db:types` isn't needed. Nothing else to do first: build, then fill in the build number and date above. The CRM side is in `bookmytech/docs/tasks/89-warranty-claims.md` and `90-offer-to-a-previous-mechanic.md`.
 
-## 1.0.0 — build 16 (iOS · Android)
+
+## 1.0.0 — 3 Dec 2026 (iOS build 16 · Android build 16)
 
 Store text:
 
