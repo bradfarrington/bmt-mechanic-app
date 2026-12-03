@@ -37,8 +37,8 @@ export interface Job {
 
 /**
  * What a job pays the mechanic: what reaches their bank, after Stripe's card
- * fee (the real fee once charged, the CRM's estimate before). Falls back to
- * the share before the fee for a CRM without migration 0095.
+ * fee once the card is charged, and before it until then (the CRM sends no
+ * estimate since 0096). Falls back to the share for a CRM without 0095.
  */
 export function jobPayPence(job: { mechanic_take_home_pence?: number | null; mechanic_payout_pence?: number | null }) {
   return job.mechanic_take_home_pence ?? job.mechanic_payout_pence ?? null;

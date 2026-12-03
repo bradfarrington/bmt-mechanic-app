@@ -216,10 +216,11 @@ export interface JobExtras {
     creditPence?: number;
     /** Their share before Stripe's card fee. */
     sharePence?: number;
-    /** Stripe's card fee, which comes off their side: the real one once charged, an estimate before. */
+    /** Stripe's real card fee, which comes off their side. 0 until the card is charged (no estimate). */
     cardFeePence?: number;
+    /** True until the card is charged (the name predates dropping the estimate). */
     cardFeeEstimated?: boolean;
-    /** What reaches their bank: after the platform fee, BMT-sourced parts and Stripe's card fee. */
+    /** What reaches their bank: after the platform fee, BMT-sourced parts and, once charged, Stripe's card fee. */
     payoutPence: number;
   };
   checklists: Checklist[];
