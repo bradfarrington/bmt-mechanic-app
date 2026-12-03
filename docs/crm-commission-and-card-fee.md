@@ -20,8 +20,9 @@ from Gareth's test jobs 00139/00140:
 3. `npm run db:types`. The 0095 columns (`stripe_fee_pence`,
    `mechanic_take_home_pence`) were added to `src/types/database.ts` by hand,
    so this should produce no diff, or only a reorder. Commit it if it changes.
-4. `npx tsc --noEmit`, then the EAS build (iOS + Android, **build 15**).
-   Release notes are in `RELEASE_NOTES.md`.
+4. `npx tsc --noEmit`, then the EAS build (iOS + Android). Build 15 (2 Dec)
+   showed the estimate; the 2026-12-03 no-estimate change ships in
+   **build 16**. Release notes are in `RELEASE_NOTES.md`.
 
 ## What changed in the app
 
