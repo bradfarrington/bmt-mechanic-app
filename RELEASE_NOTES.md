@@ -11,7 +11,7 @@ the OLDER one.
 
 Store text:
 
-> Your pay now matches what reaches your bank. Once the customer's card is charged, each job shows Stripe's exact card fee and takes it off your earnings; until then, pay is shown before that fee. Discounts the customer used are shown too. Payout timing now says when Stripe really pays: usually 7 days after the job.
+> Your pay now matches what reaches your bank. Once the customer's card is charged, the job shows Stripe's card fee and takes it off your earnings. Discounts the customer used are shown too. Payout timing now says when Stripe really pays: usually 7 days after the job.
 
 ## 1.0.0 — 1 Dec 2026 (iOS build 14 · Android build 14)
 

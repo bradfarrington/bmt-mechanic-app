@@ -432,14 +432,6 @@ export default function JobScreen() {
         .filter(Boolean)
         .join(' and ')
     : '';
-  // Not charged yet, so Stripe's card fee is still to come off. The CRM sends
-  // no estimate (since 2026-12-03): the fee shows once it's real.
-  const cardFeePending =
-    !!money &&
-    money.cardFeeEstimated === true &&
-    money.customerPaysPence > 0 &&
-    status !== 'completed' &&
-    status !== 'cancelled';
   const moneyCard = money && (
     <View style={styles.dark}>
       <Overline color={OnDark.cardText}>
@@ -456,11 +448,11 @@ export default function JobScreen() {
             `Minus ${Math.round(money.commissionRate * 100)}% platform fee`,
             `−${formatPence(money.platformFeePence)}`,
           ],
-          cardFeePending
-            ? ['Minus Stripe card fee', 'When paid']
-            : money.cardFeePence
-              ? ['Minus Stripe card fee', `−${formatPence(money.cardFeePence)}`]
-              : null,
+          // Only once the card is charged and the real fee is known: nothing
+          // about the fee shows before (Brad, 2026-12-03).
+          money.cardFeePence && !money.cardFeeEstimated
+            ? ['Minus Stripe card fee', `−${formatPence(money.cardFeePence)}`]
+            : null,
         ] as ([string, string] | null)[]
       )
         .filter((row): row is [string, string] => row !== null)
@@ -484,9 +476,6 @@ export default function JobScreen() {
         </Text>
       </View>
       <Text variant="caption" color={OnDark.cardText}>
-        {cardFeePending
-          ? 'Before Stripe’s card fee, which comes off when the customer’s card is charged and shows here then. '
-          : ''}
         Stripe pays it into your bank, usually 7 days after the job.
       </Text>
     </View>

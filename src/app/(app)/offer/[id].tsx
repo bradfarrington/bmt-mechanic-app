@@ -239,7 +239,7 @@ export default function OfferScreen() {
             {payout}
           </Text>
           <Text variant="bodyLg" color={OnDark.textStrong}>
-            Before Stripe’s card fee, which comes off when the customer pays. Stripe pays it into your bank, usually 7 days after the job.
+            Stripe pays it into your bank, usually 7 days after the job.
           </Text>
         </View>
 

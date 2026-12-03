@@ -7,9 +7,9 @@ from Gareth's test jobs 00139/00140:
   discount or account credit. This is all on the CRM; the app just shows the
   figures it's given.
 - **The mechanic sees their pay after Stripe's card fee** once the card is
-  charged, so it matches their bank. Until then pay is shown **before** the
-  card fee, with no estimate (changed 2026-12-03, CRM migration 0096: Gareth
-  didn't like an estimate that then changed). This comes from the CRM's
+  charged, so it matches their bank. Until then pay is the share before the
+  card fee and **nothing about the fee is shown** (changed 2026-12-03, CRM
+  migration 0096: Gareth didn't like an estimate that then changed). This comes from the CRM's
   `bookings.mechanic_take_home_pence` column (0095, 0096).
 
 ## On the build machine
@@ -26,10 +26,9 @@ from Gareth's test jobs 00139/00140:
 ## What changed in the app
 
 - **Job screen earnings card:** "Customer pays (after £X discount)", the
-  platform fee, then **"Minus Stripe card fee: When paid"** until the card is
-  charged (with a line saying pay is before that fee), then the real fee, and
-  "You receive" is what reaches their bank. The offer says the figure is
-  before Stripe's card fee.
+  platform fee, then, once the card is charged, **"Minus Stripe card fee"**
+  with the real fee. "You receive" is what reaches their bank. Before the
+  charge there's no card fee line and no mention of the fee.
 - **Every pay figure** (today, tomorrow, the recap, job rows, earnings) reads
   `mechanic_take_home_pence` through `jobPayPence` in `src/lib/jobs.ts`,
   falling back to `mechanic_payout_pence`.
@@ -46,9 +45,8 @@ from Gareth's test jobs 00139/00140:
 Any test card works (4242 is a US card and costs about 3.15% + 20p; the UK
 card `4000 0082 6000 0000` costs about 1.5% + 20p).
 
-- [ ] Book with WELCOME10 and accept: the offer and job show pay before the
-      card fee, and the job's card fee line says "When paid". No "(estimate)"
-      anywhere.
+- [ ] Book with WELCOME10 and accept: the offer and job show pay with no
+      mention of a card fee anywhere.
 - [ ] Complete it: the card fee line shows Stripe's real fee, and "You
       receive" equals the net amount on the payment in Stripe's dashboard.
 - [ ] In Stripe, the Book My Tech fee is 15% of the payment amount.
