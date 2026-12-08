@@ -7,16 +7,13 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
-## 1.0.0 — next build (iOS · Android)
+## 1.0.0 — 8 Dec 2026 (iOS build 17 · Android build 17)
 
 Store text:
 
 > New: warranty claims. Customers can now claim under the 12-month warranty on a past job. A claim shows on the job as "View warranty claim", with what's gone wrong, when they noticed it and the car's mileage. It works like a dispute: reply in the thread, and Book My Tech steps in after 48 hours.
 >
 > New: a past customer can ask for you by name. The offer says so, and only you have it for up to 2 hours before it goes to other mechanics.
-
-**Ready to build.** The code is on `main`. CRM migrations 0097 (warranty claims) and 0098 (offer to a previous mechanic) were applied on 2026-12-08, and `src/types/database.ts` already matches the live schema (checked with `supabase gen types` that day), so `db:types` isn't needed. Nothing else to do first: build, then fill in the build number and date above. The CRM side is in `bookmytech/docs/tasks/89-warranty-claims.md` and `90-offer-to-a-previous-mechanic.md`.
-
 
 ## 1.0.0 — 3 Dec 2026 (iOS build 16 · Android build 16)
 
