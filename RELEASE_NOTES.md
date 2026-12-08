@@ -12,8 +12,10 @@ the OLDER one.
 Store text:
 
 > New: warranty claims. Customers can now claim under the 12-month warranty on a past job. A claim shows on the job as "View warranty claim", with what's gone wrong, when they noticed it and the car's mileage. It works like a dispute: reply in the thread, and Book My Tech steps in after 48 hours.
+>
+> New: a past customer can ask for you by name. The offer says so, and only you have it for up to 2 hours before it goes to other mechanics.
 
-Needs CRM migration 0097. Run `npm run db:types` before building.
+Needs CRM migrations 0097 and 0098. Run `npm run db:types` before building.
 
 ## 1.0.0 — build 16 (iOS · Android)
 

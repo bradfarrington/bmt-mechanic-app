@@ -642,6 +642,8 @@ export type Database = {
           platform_fee_pence: number | null
           postcode: string
           preferred_mechanic_id: string | null
+          preferred_offer_until: string | null
+          preferred_released_at: string | null
           promo_code: string | null
           repair_description: string | null
           repair_node_id: string | null
@@ -715,6 +717,8 @@ export type Database = {
           platform_fee_pence?: number | null
           postcode: string
           preferred_mechanic_id?: string | null
+          preferred_offer_until?: string | null
+          preferred_released_at?: string | null
           promo_code?: string | null
           repair_description?: string | null
           repair_node_id?: string | null
@@ -787,6 +791,8 @@ export type Database = {
           platform_fee_pence?: number | null
           postcode?: string
           preferred_mechanic_id?: string | null
+          preferred_offer_until?: string | null
+          preferred_released_at?: string | null
           promo_code?: string | null
           repair_description?: string | null
           repair_node_id?: string | null

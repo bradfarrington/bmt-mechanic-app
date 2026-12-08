@@ -1,4 +1,5 @@
 import { api, rateLimitMessage, type ApiResult } from '@/lib/api';
+import { londonParts } from '@/lib/london-time';
 
 /**
  * Job offers. Read from the CRM rather than from `bookings`: an offered
@@ -28,6 +29,27 @@ export interface Offer {
   needsArrivalWindow: boolean;
   payoutPence: number | null;
   specialInstructions: string | null;
+  /** CRM Task 90: a repeat customer of yours chose you. Optional: absent from older servers. */
+  askedForYou?: boolean;
+  /** CRM Task 90: only you have this offer until then (ISO). Null once it's open to everyone. */
+  reservedForYouUntil?: string | null;
+}
+
+/** "4:40pm", or "5pm" on the hour, UK time. */
+export function reservedClock(untilIso: string): string {
+  const { hour, minute } = londonParts(new Date(untilIso));
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  const suffix = hour >= 12 ? 'pm' : 'am';
+  return minute ? `${h12}:${String(minute).padStart(2, '0')}${suffix}` : `${h12}${suffix}`;
+}
+
+/** The line a chosen mechanic sees on the offer, or null on an ordinary one. */
+export function askedForYouLine(offer: Offer, now = Date.now()): string | null {
+  if (!offer.askedForYou) return null;
+  const until = offer.reservedForYouUntil;
+  return until && new Date(until).getTime() > now
+    ? `A previous customer asked for you. Only you have this job until ${reservedClock(until)}.`
+    : 'A previous customer asked for you. Other mechanics nearby have it now too.';
 }
 
 export type OfferFailure = {

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Card, Icon, IconTile, Pill, Text } from '@/components/ui';
 import { Halo, OfferCard as Tokens, Palette, Spacing } from '@/constants/theme';
 import {
+  askedForYouLine,
   formatPence,
   offeredAgo,
   offerTitle,
@@ -45,6 +46,11 @@ export function OfferCard({ offer, busy = null, onOpen, onAccept, onDecline }: O
                 {age}
               </Pill>
             </View>
+            {!!offer.askedForYou && (
+              <Text variant="caption" color="blue" style={styles.asked} numberOfLines={2}>
+                {askedForYouLine(offer)}
+              </Text>
+            )}
             <Text variant="caption" color="textMuted" numberOfLines={1}>
               {offerVehicle(offer)}
               {offer.vehicle.reg ? ' · ' : ''}
@@ -108,6 +114,7 @@ export function OfferCard({ offer, busy = null, onOpen, onAccept, onDecline }: O
 
 const styles = StyleSheet.create({
   card: { padding: Spacing[4], gap: Spacing[3] },
+  asked: { fontWeight: '600' },
   fresh: {
     borderWidth: 1.5,
     borderColor: Palette.danger,

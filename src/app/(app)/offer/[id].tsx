@@ -8,6 +8,7 @@ import {
   Clock,
   ClockAlert,
   MapPin,
+  UserCheck,
   Wrench,
   X,
   Zap,
@@ -30,6 +31,7 @@ import {
 } from '@/constants/theme';
 import { useOfferActions } from '@/hooks/use-offer-actions';
 import {
+  askedForYouLine,
   fetchOffer,
   fetchOffers,
   formatPence,
@@ -243,6 +245,15 @@ export default function OfferScreen() {
           </Text>
         </View>
 
+        {!!askedForYouLine(offer) && (
+          <View style={[styles.panel, styles.askedRow]}>
+            <Icon icon={UserCheck} size={DetailSizing.rowIcon} strokeWidth={2} color={Palette.textInverse} />
+            <Text color="textInverse" style={[styles.strong, styles.askedText]}>
+              {askedForYouLine(offer)}
+            </Text>
+          </View>
+        )}
+
         <View style={styles.grid}>
           <Detail icon={Clock} label="When">
             <Text color="textInverse" style={styles.strong}>
@@ -365,6 +376,8 @@ const styles = StyleSheet.create({
     backgroundColor: OnDark.tile,
   },
   detailLabel: { flexDirection: 'row', alignItems: 'center', gap: Spacing[2] },
+  askedRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing[3] },
+  askedText: { flex: 1 },
   panel: {
     gap: Spacing[2],
     padding: Spacing[4],
