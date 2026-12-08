@@ -1,10 +1,23 @@
 # Where we are — BMT mechanic app
 
-Last updated **2026-09-18**. Read this first when picking the work
+Last updated **2026-12-08**. Read this first when picking the work
 up, on this machine or a new one. `CLAUDE.md` explains how the code is laid
 out; `design/README.md` has the mockup → screen map and the build order.
 
 ## Start here next session
+
+**2026-12-08: build the next release.** Two CRM features landed in the app
+and are pushed to `main`. CRM migrations 0097 and 0098 are applied and the
+types match the live schema, so the next step is a build (iOS and Android).
+Store text and notes are in `RELEASE_NOTES.md` under "next build".
+- Warranty claims (CRM Task 89): the job screen shows "View warranty claim",
+  and the dispute screen shows the claim, the date the fault was noticed and
+  the mileage.
+- A past customer can ask for this mechanic (CRM Task 90): the offer card and
+  screen say "A previous customer asked for you", and until when only they
+  have the job.
+Older steps below are history.
+
 
 In this order. Tick them off and update this file as you go.
 
