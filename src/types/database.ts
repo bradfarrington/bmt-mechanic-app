@@ -1489,7 +1489,10 @@ export type Database = {
           created_at: string
           description: string
           escalated_at: string | null
+          fault_noticed_on: string | null
           id: string
+          kind: string
+          mileage: number | null
           opened_by: string | null
           opened_by_role: string
           payout_held: boolean
@@ -1514,7 +1517,10 @@ export type Database = {
           created_at?: string
           description: string
           escalated_at?: string | null
+          fault_noticed_on?: string | null
           id?: string
+          kind?: string
+          mileage?: number | null
           opened_by?: string | null
           opened_by_role: string
           payout_held?: boolean
@@ -1538,7 +1544,10 @@ export type Database = {
           created_at?: string
           description?: string
           escalated_at?: string | null
+          fault_noticed_on?: string | null
           id?: string
+          kind?: string
+          mileage?: number | null
           opened_by?: string | null
           opened_by_role?: string
           payout_held?: boolean

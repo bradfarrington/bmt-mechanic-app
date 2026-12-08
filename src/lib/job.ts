@@ -92,6 +92,8 @@ export interface JobRecord {
   faults: JobFault[];
   /** The dispute on this job, if one has ever been opened — a booking can only have one. */
   disputeId: string | null;
+  /** The customer's warranty claim on this job, if any (CRM Task 89) — at most one. */
+  warrantyClaimId: string | null;
   /**
    * CRM Task 88: the customer's card hold, placed in this mechanic's name when
    * they accepted. `needs_customer` / `failed` → show the warning; the job is
@@ -133,7 +135,8 @@ export async function loadJob(
       .select('id, description, severity, quote_id, created_at')
       .eq('booking_id', bookingId)
       .order('created_at', { ascending: true }),
-    supabase.from('disputes').select('id').eq('booking_id', bookingId).maybeSingle(),
+    // One of each kind at most (CRM 0097): the dispute and the warranty claim.
+    supabase.from('disputes').select('id, kind').eq('booking_id', bookingId),
     // Its own read, so a database without CRM migration 0094 yet just reads null.
     supabase.from('bookings').select('payment_hold_status').eq('id', bookingId).maybeSingle(),
   ]);
@@ -167,7 +170,8 @@ export async function loadJob(
       })),
       quotes: quotes.data ?? [],
       faults: faults.data ?? [],
-      disputeId: dispute.data?.id ?? null,
+      disputeId: (dispute.data ?? []).find((d) => d.kind !== 'warranty')?.id ?? null,
+      warrantyClaimId: (dispute.data ?? []).find((d) => d.kind === 'warranty')?.id ?? null,
     },
   };
 }

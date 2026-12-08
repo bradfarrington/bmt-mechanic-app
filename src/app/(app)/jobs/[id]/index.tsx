@@ -191,7 +191,7 @@ export default function JobScreen() {
     );
   }
 
-  const { booking, photos, parts, quotes, faults, disputeId } = job;
+  const { booking, photos, parts, quotes, faults, disputeId, warrantyClaimId } = job;
   const money = extras?.money;
   const payout = formatPence(money?.payoutPence ?? booking.mechanic_take_home_pence ?? booking.mechanic_payout_pence);
   const charge = formatPence(money?.chargePence ?? booking.total_pence);
@@ -1045,6 +1045,17 @@ export default function JobScreen() {
           }
         >
           Quote a return visit
+        </Button>
+      )}
+
+      {!!warrantyClaimId && (
+        <Button
+          variant="secondary"
+          size="sm"
+          iconLeft={ShieldAlert}
+          onPress={() => router.push({ pathname: '/disputes/[id]', params: { id: warrantyClaimId } })}
+        >
+          View warranty claim
         </Button>
       )}
 

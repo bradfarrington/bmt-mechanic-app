@@ -142,6 +142,15 @@ export default function DisputeScreen() {
   const closed = dispute.status === 'resolved' || dispute.status === 'withdrawn';
   const refund = dispute.refundRequestedPence;
   const byCustomer = dispute.openedByRole === 'customer';
+  const claim = dispute.kind === 'warranty';
+  const noticed = dispute.faultNoticedOn
+    ? new Date(`${dispute.faultNoticedOn}T12:00:00Z`).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Europe/London',
+      })
+    : null;
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -177,7 +186,7 @@ export default function DisputeScreen() {
         }
       >
         <View style={styles.intro}>
-          <Text variant="h2">{byCustomer ? 'Dispute opened' : 'Issue you raised'}</Text>
+          <Text variant="h2">{claim ? 'Warranty claim' : byCustomer ? 'Dispute opened' : 'Issue you raised'}</Text>
           <View style={styles.line}>
             <Pill tone={STATUS_TONE[dispute.status]}>
               {left ? `${dispute.statusLabel} · ${left} left` : dispute.statusLabel}
@@ -198,6 +207,16 @@ export default function DisputeScreen() {
               {dispute.reasonLabel}
             </Text>
             <Text color="textSecondary">“{dispute.description}”</Text>
+            {claim && (!!noticed || dispute.mileage != null) && (
+              <Text variant="caption" color="textMuted">
+                {[
+                  noticed && `Noticed ${noticed}`,
+                  dispute.mileage != null && `${dispute.mileage.toLocaleString('en-GB')} miles`,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </Text>
+            )}
             {refund != null && (
               <Text variant="caption" color="textMuted">
                 Asked for: {formatPence(refund)} refund

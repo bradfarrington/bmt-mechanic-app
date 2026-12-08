@@ -3,7 +3,11 @@ import { supabase } from '@/lib/supabase';
 
 /**
  * Disputes — three-way between customer, mechanic and Book My Tech, one per
- * booking. The thread is read direct (RLS shows both parties their thread, and
+ * booking — and, since CRM Task 89 (migration 0097), the customer's WARRANTY
+ * CLAIM: a dispute row with `kind = 'warranty'`, made up to 12 months after the
+ * job, with the car's mileage and the day the fault was noticed. Same thread,
+ * same 48 hours before BMT steps in, same "only BMT decides". A booking can
+ * have one of each, so every by-booking read filters on `kind`. The thread is read direct (RLS shows both parties their thread, and
  * hides the other side's private BMT notes); the dispute itself and every
  * action go through the CRM.
  *
@@ -13,6 +17,13 @@ import { supabase } from '@/lib/supabase';
  */
 export interface Dispute {
   id: string;
+  /** CRM Task 89. Optional so a server from before it still parses. */
+  kind?: 'dispute' | 'warranty';
+  /** "Dispute" / "Warranty claim". */
+  kindLabel?: string;
+  /** Warranty claims: the customer's mileage reading, and the day ("YYYY-MM-DD") they noticed the fault. */
+  mileage?: number | null;
+  faultNoticedOn?: string | null;
   bookingId: string;
   jobNumber: string;
   service: string;
@@ -89,12 +100,13 @@ export async function fetchDisputeThread(disputeId: string): Promise<DisputeMess
   }));
 }
 
-/** The dispute on a booking, if there is one — a booking can only ever have one. */
+/** The dispute on a booking, if there is one — one per booking, beside at most one warranty claim. */
 export async function disputeIdForBooking(bookingId: string): Promise<string | null> {
   const { data } = await supabase
     .from('disputes')
     .select('id')
     .eq('booking_id', bookingId)
+    .eq('kind', 'dispute')
     .maybeSingle();
   return data?.id ?? null;
 }

@@ -7,6 +7,14 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — next build (iOS · Android)
+
+Store text:
+
+> New: warranty claims. Customers can now claim under the 12-month warranty on a past job. A claim shows on the job as "View warranty claim", with what's gone wrong, when they noticed it and the car's mileage. It works like a dispute: reply in the thread, and Book My Tech steps in after 48 hours.
+
+Needs CRM migration 0097. Run `npm run db:types` before building.
+
 ## 1.0.0 — build 16 (iOS · Android)
 
 Store text:
