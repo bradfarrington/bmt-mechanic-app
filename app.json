@@ -76,6 +76,14 @@
           "cameraPermission": "Book My Tech uses the camera to photograph the work on a job, your documents and your profile picture.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "enableSceneSupport": true
+          }
+        }
       ]
     ],
     "experiments": {

@@ -7,6 +7,14 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — 10 Dec 2026 (iOS build 20 · Android build 20)
+
+Built with Apple's newest tools (iOS 27 SDK, Xcode 27), which the App Store will require from April 2027. Expo updated from 57.0.23 to 57.0.34 (React Native 0.86.3), the latest SDK 57 release with Expo's Xcode 27 fixes, and the app now uses iOS's scene lifecycle. Builds 18 and 19 failed or were cancelled and never reached testers.
+
+Store text:
+
+> No new features. This build uses Apple's latest tools, so it's ready for iOS 27. Please check the basics still work: signing in, going online, accepting a job, sharing your location on the way, opening the app from a notification, and Stripe payouts setup.
+
 ## 1.0.0 — 8 Dec 2026 (iOS build 17 · Android build 17)
 
 Store text:
