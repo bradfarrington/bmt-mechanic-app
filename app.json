@@ -9,7 +9,7 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "appleTeamId": "TM59K3Z7SU",
       "bundleIdentifier": "uk.co.thedigicraft.bmt.mechanic",
       "infoPlist": {

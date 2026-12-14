@@ -12,6 +12,8 @@ the OLDER one.
 
 Adds a minimum-version check. On launch and when it comes back to the foreground, the app asks the server whether its version is still supported, and shows a full-screen "Time to update" with a store link if not. It carries on as normal if the check can't be made. Nothing changes for testers until a minimum is set on the server. The point is that every public build has it from day one: builds already installed can't gain it later.
 
+iPhone only: iPad support is switched off (`supportsTablet: false`), so no iPad screenshots are needed. iPads can still install it and run it in iPhone mode.
+
 The app now asks for notification permission as soon as it opens (once the splash screen lifts), instead of only from the cards on later screens. Signed out, it just asks; the phone is registered for notifications when the person signs in.
 
 Store text:
