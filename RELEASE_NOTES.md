@@ -7,6 +7,15 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+
+## 1.0.0 — next build (not built yet)
+
+Adds a minimum-version check. On launch and when it comes back to the foreground, the app asks the server whether its version is still supported, and shows a full-screen "Time to update" with a store link if not. It carries on as normal if the check can't be made. Nothing changes for testers until a minimum is set on the server. The point is that every public build has it from day one: builds already installed can't gain it later.
+
+Store text:
+
+> No visible changes. The app can now tell you when an update is needed. Please check the app still opens and works as normal, including after switching away and back.
+
 ## 1.0.0 — 14 Dec 2026 (iOS build 22 · Android build 22)
 
 Store text:

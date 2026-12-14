@@ -23,6 +23,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Palette } from '@/constants/theme';
 import { usePushDeepLinks, usePushRegistration } from '@/hooks/use-push';
+import { UpdateRequiredScreen } from '@/components/update-required';
+import { useUpdateRequired } from '@/lib/app-version';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { InboxProvider } from '@/lib/inbox-state';
 // Side effect: defines the background location task, which must exist before
@@ -70,7 +72,11 @@ function RootNavigator() {
   usePushDeepLinks();
   usePushRegistration(session);
 
+  // A build the CRM no longer supports sees only the update screen.
+  const updateRequired = useUpdateRequired();
+
   if (!ready) return null;
+  if (updateRequired) return <UpdateRequiredScreen storeUrl={updateRequired.storeUrl} />;
 
   return (
     <Stack
