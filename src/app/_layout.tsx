@@ -68,9 +68,10 @@ function RootNavigator() {
   }, [ready]);
 
   // A tapped notification opens its offer; a signed-in device keeps its token
-  // on file with the CRM. Neither prompts — see `components/push-prompt`.
+  // on file with the CRM. The second asks for
+  // permission on open, once the splash has lifted.
   usePushDeepLinks();
-  usePushRegistration(session);
+  usePushRegistration(session, ready);
 
   // A build the CRM no longer supports sees only the update screen.
   const updateRequired = useUpdateRequired();

@@ -24,8 +24,9 @@ export interface PushPromptProps {
  * The in-context ask for notification permission.
  *
  * Rendered where the mechanic has a reason to want them — the end of setup and
- * Today — and nowhere else. iOS allows the
- * system prompt exactly once, so it is not spent on first launch.
+ * Today — as a second chance. The app
+ * also asks on open (`usePushRegistration`), so this mostly shows to someone
+ * whose phone hasn't answered yet.
  *
  * Renders nothing when the answer is already known (granted or denied), on a
  * simulator, or on a build with no EAS project id — every one of those is a

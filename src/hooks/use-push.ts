@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import type { Session } from '@supabase/supabase-js';
 
 import { hrefFor } from '@/lib/links';
-import { getPushPermission, linkFromResponse, registerForPush } from '@/lib/push';
+import { askForPushPermission, linkFromResponse, registerForPush } from '@/lib/push';
 
 /**
  * A tapped notification opens what it is about — an offer, a thread, a job, a
@@ -48,26 +48,21 @@ export function usePushDeepLinks() {
 }
 
 /**
- * Keep the CRM's copy of this device's token current.
+ * Ask for notification permission as soon as the app opens (Brad, 14 Dec 2026:
+ * the in-context cards alone meant most people were never asked), and keep the
+ * CRM's copy of this device's token current.
  *
- * Only when permission is **already** granted — this never prompts. The
- * in-context prompt lives in `PushPrompt`; this just makes sure a token that
- * Expo has rotated, or a mechanic who signed in on a new phone, ends up on
- * file without them having to find the toggle again.
+ * Waits for `ready` (splash lifted) so the system prompt never sits over a
+ * blank screen. Signed in: `registerForPush` asks if still undetermined, then
+ * files the token. Signed out: just ask; the token is filed when they sign in
+ * and this runs again. A refused prompt is never repeated: iOS allows one.
  */
-export function usePushRegistration(session: Session | null) {
+export function usePushRegistration(session: Session | null, ready: boolean) {
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
-    if (!userId) return;
-    let active = true;
-
-    getPushPermission().then((permission) => {
-      if (active && permission === 'granted') void registerForPush();
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [userId]);
+    if (!ready) return;
+    if (userId) void registerForPush();
+    else void askForPushPermission();
+  }, [userId, ready]);
 }

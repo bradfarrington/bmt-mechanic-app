@@ -61,28 +61,50 @@ export type RegisterResult =
   | { ok: false; permission: 'granted'; error: string };
 
 /**
+ * Android 13+ shows the permission prompt only once the app has a channel, so
+ * this runs before any ask.
+ */
+async function ensureAndroidChannels() {
+  if (Platform.OS !== 'android') return;
+  await Notifications.setNotificationChannelAsync(OFFERS_CHANNEL, {
+    name: 'Job offers',
+    importance: Notifications.AndroidImportance.MAX,
+    vibrationPattern: [0, 250, 250, 250],
+  });
+  await Notifications.setNotificationChannelAsync(UPDATES_CHANNEL, {
+    name: 'Your day',
+    importance: Notifications.AndroidImportance.DEFAULT,
+  });
+}
+
+/**
+ * Show the system prompt if it has never been answered, and nothing else: no
+ * token, no CRM call. For a signed-out launch, where there is nobody to file
+ * the token against yet; `usePushRegistration` files it once they sign in.
+ */
+export async function askForPushPermission(): Promise<PushPermission> {
+  if (!Device.isDevice || !projectId()) return 'unsupported';
+  await ensureAndroidChannels();
+
+  let { status, ios } = await Notifications.getPermissionsAsync();
+  if (interpret(status, ios?.status) === 'undetermined') {
+    ({ status, ios } = await Notifications.requestPermissionsAsync());
+  }
+  return interpret(status, ios?.status);
+}
+
+/**
  * Ask (if not yet asked), get a token, and hand it to the CRM.
  *
- * Call this from somewhere the mechanic can see *why* — the end of setup, or
- * Today — never on first launch. A cold permission prompt is the
- * one most likely to be refused, and iOS does not let the app ask twice.
+ * Called on every launch once signed in (`usePushRegistration`), and from the
+ * in-context `PushPrompt` card. iOS lets the app ask only once, so a refusal is
+ * never re-prompted: the person has to turn it on in Settings.
  */
 export async function registerForPush(): Promise<RegisterResult> {
   const id = projectId();
   if (!Device.isDevice || !id) return { ok: false, permission: 'unsupported' };
 
-  if (Platform.OS === 'android') {
-    // Before the token: Android 13+ wants at least one channel first.
-    await Notifications.setNotificationChannelAsync(OFFERS_CHANNEL, {
-      name: 'Job offers',
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-    });
-    await Notifications.setNotificationChannelAsync(UPDATES_CHANNEL, {
-      name: 'Your day',
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
-  }
+  await ensureAndroidChannels();
 
   let { status, ios } = await Notifications.getPermissionsAsync();
   if (interpret(status, ios?.status) === 'undetermined') {

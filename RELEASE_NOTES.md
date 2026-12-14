@@ -12,9 +12,11 @@ the OLDER one.
 
 Adds a minimum-version check. On launch and when it comes back to the foreground, the app asks the server whether its version is still supported, and shows a full-screen "Time to update" with a store link if not. It carries on as normal if the check can't be made. Nothing changes for testers until a minimum is set on the server. The point is that every public build has it from day one: builds already installed can't gain it later.
 
+The app now asks for notification permission as soon as it opens (once the splash screen lifts), instead of only from the cards on later screens. Signed out, it just asks; the phone is registered for notifications when the person signs in.
+
 Store text:
 
-> No visible changes. The app can now tell you when an update is needed. Please check the app still opens and works as normal, including after switching away and back.
+> The app now asks to send you notifications when you first open it, and can tell you when an update is needed. Please delete and reinstall to see the notification prompt, allow it, sign in, and check a notification arrives.
 
 ## 1.0.0 — 14 Dec 2026 (iOS build 22 · Android build 22)
 
