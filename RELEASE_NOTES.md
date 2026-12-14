@@ -7,6 +7,12 @@ release, so the **Store text** block must stay under that. When the two
 stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
+## 1.0.0 — 14 Dec 2026 (iOS build 21 · Android build 21)
+
+Store text:
+
+> No changes from build 20. This build keeps the customer and mechanic apps on the same build number.
+
 ## 1.0.0 — 10 Dec 2026 (iOS build 20 · Android build 20)
 
 Built with Apple's newest tools (iOS 27 SDK, Xcode 27), which the App Store will require from April 2027. Expo updated from 57.0.23 to 57.0.34 (React Native 0.86.3), the latest SDK 57 release with Expo's Xcode 27 fixes, and the app now uses iOS's scene lifecycle. Builds 18 and 19 failed or were cancelled and never reached testers.
