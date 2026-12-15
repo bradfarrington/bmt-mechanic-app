@@ -58,6 +58,11 @@ before submitting (after the test-data clean-up, so it isn't deleted).
   updating (second phone or the customer app) → tap Arrived → notification
   gone. 30 to 60 seconds is plenty.
 
+**Recorded 2026-12-15** (Android 14 emulator, build 25, demo mechanic, demo job BMT-00151), 66 s. Hosted in the
+Supabase Storage bucket `store-review` (public, video/mp4 only, not listable), not YouTube:
+https://yktmdqffjwamusdwtyju.supabase.co/storage/v1/object/public/store-review/mechanic-location-sharing-06a0b9b20671442d.mp4
+Keep it there while the app is on sale: Play can re-check the declaration at any time.
+
 No **Location permissions** (background location) declaration is needed: the
 app does not request `ACCESS_BACKGROUND_LOCATION`.
 
