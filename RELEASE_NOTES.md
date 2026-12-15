@@ -8,6 +8,16 @@ stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
 
+## 1.0.0 (28): Android only, built 2026-12-15, auto-submitted to Play
+
+Turns on Android code shrinking (R8 minify and resource shrinking), which Play asked for ("DEX code optimization below threshold", fix by Feb 2027). No change to what the app does. iOS stays on 26. Build 27 failed (customer) or was cancelled (mechanic).
+
+Tested on an Android 14 emulator before release: sign-in, reg lookup, live prices, booking steps, Stripe card form, bookings and messages (customer); jobs, technical data, start journey with the location notification and live position, arrive (mechanic).
+
+**Store text:**
+
+> Smaller, faster download.
+
 ## 1.0.0 (26): built 2026-12-15, auto-submitted to TestFlight and Play
 
 No changes from 25. Built alongside the customer app's build 26 so both apps keep the same build number; this is the mechanic app's first production release.
