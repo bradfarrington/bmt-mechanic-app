@@ -8,7 +8,7 @@ stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
 
-## 1.0.0 (24): built 2026-12-15, auto-submitted to TestFlight and Play
+## 1.0.0 (25): built 2026-12-15, auto-submitted to TestFlight and Play (24 was cancelled so both apps share build 25)
 
 Fixes the technical data rows (capacities and specifications on a job): a long value could squeeze the name next to it to a sliver or run off the screen. A long value now wraps within the row.
 
