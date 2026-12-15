@@ -152,8 +152,10 @@ const styles = StyleSheet.create({
   nestedRows: { marginLeft: Spacing[3] },
   row: { paddingVertical: Spacing[1] },
   pair: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: Spacing[4] },
+  // A long value wraps within 60% of the row instead of squeezing the name to
+  // a sliver (or running off the screen): it could never shrink before.
   name: { flex: 1 },
-  value: { flexShrink: 0, fontWeight: '600', textAlign: 'right' },
+  value: { flexShrink: 1, maxWidth: '60%', fontWeight: '600', textAlign: 'right' },
   strong: { fontWeight: '700' },
   groupHead: {
     flexDirection: 'row',

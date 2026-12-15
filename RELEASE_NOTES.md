@@ -8,6 +8,14 @@ stores' previous builds differ, the store text covers everything new since
 the OLDER one.
 
 
+## 1.0.0 (24): built 2026-12-15, auto-submitted to TestFlight and Play
+
+Fixes the technical data rows (capacities and specifications on a job): a long value could squeeze the name next to it to a sliver or run off the screen. A long value now wraps within the row.
+
+**Store text:**
+
+> Fixes long values in a job's technical data squashing the name beside them.
+
 ## 1.0.0 (23) — built 2026-12-14, auto-submitted to TestFlight and Play
 
 Adds a minimum-version check. On launch and when it comes back to the foreground, the app asks the server whether its version is still supported, and shows a full-screen "Time to update" with a store link if not. It carries on as normal if the check can't be made. Nothing changes for testers until a minimum is set on the server. The point is that every public build has it from day one: builds already installed can't gain it later.
