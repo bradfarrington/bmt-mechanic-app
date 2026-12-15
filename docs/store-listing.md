@@ -58,8 +58,7 @@ Data collected, all **linked to the user**, none used for tracking:
 | Contact Info | Name, Email Address, Phone Number, Physical Address (postcode) | App Functionality |
 | Location | Precise Location (only while on the way to a job) | App Functionality |
 | Financial Info | Other Financial Info (bank sort code and account number on the application; tax reference) | App Functionality |
-| User Content | Photos (job photos, documents, profile photo), Other User Content (messages, job notes, quotes) | App Functionality |
-| Sensitive Info | Photo ID on the application | App Functionality |
+| User Content | Photos or Videos (job photos, documents, photo ID, profile photo), Other User Content (messages, job notes, quotes, uploaded documents) | App Functionality |
 | Identifiers | User ID | App Functionality |
 
 Payouts are set up on Stripe's own website (opened from the app), so Stripe,
